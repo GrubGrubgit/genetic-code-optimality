@@ -1,0 +1,9 @@
+{
+ "n_random": 100000,
+ "seed": 1003,
+ "ms_canonical": 5.193574144486694,
+ "min_random": 4.721596958174906,
+ "n_better": 6,
+ "fraction_better": 6e-05,
+ "updated_utc": "2026-12-07T21:49:36Z"
+}
