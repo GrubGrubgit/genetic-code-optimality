@@ -1,0 +1,8 @@
+{
+ "n_random": 20000,
+ "seed": 20261207,
+ "ms_canonical": 7.792969034608374,
+ "min_random": 7.752750455373393,
+ "n_better": 2,
+ "fraction_better": 0.0001
+}

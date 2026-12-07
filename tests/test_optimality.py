@@ -25,9 +25,18 @@ def test_mito_strong():
     d = json.loads(r.stdout)
     assert d["n_better"] <= 20, d
 
+def test_stoppenalty_robust():
+    import json, subprocess
+    r = subprocess.run([sys.executable, "stopvar.py", "20000", "20261207"],
+                       capture_output=True, text=True, cwd=REPO)
+    assert r.returncode == 0, r.stderr[-300:]
+    d = json.loads(r.stdout)
+    assert d["n_better"] <= 10, d
+
 if __name__ == "__main__":
     test_canonical_near_optimal()
     test_deterministic()
     test_weighted_strong()
     test_mito_strong()
+    test_stoppenalty_robust()
     print("test_optimality: EXIT 0 (ms_canonical = %.4f)" % MS_CANONICAL)
