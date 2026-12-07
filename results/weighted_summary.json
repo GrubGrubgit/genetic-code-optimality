@@ -1,0 +1,18 @@
+{
+ "n_random": 190000,
+ "seeds": [
+  3001,
+  3002,
+  3003,
+  3004,
+  3005
+ ],
+ "ti": 2.0,
+ "tv": 1.0,
+ "ms_canonical": 4.662670454545456,
+ "min_random": 4.268863636363641,
+ "n_better": 5,
+ "fraction_better": 2.6315789473684212e-05,
+ "note": "transition:transversion 2:1 weighted MS, our variant; block-preserving randomization",
+ "updated_utc": "2026-12-07T22:23:43Z"
+}

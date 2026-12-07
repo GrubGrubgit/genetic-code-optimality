@@ -20,3 +20,9 @@ if __name__ == "__main__":
     test_canonical_near_optimal()
     test_deterministic()
     print("test_optimality: EXIT 0 (ms_canonical = %.4f)" % MS_CANONICAL)
+
+def test_weighted_strong():
+    """2:1 transition-weighted MS: canonical beats all but a handful of 20000."""
+    from code_sampling import sample_weighted
+    r = sample_weighted(20000, 3001)
+    assert r["n_better"] <= 6, r

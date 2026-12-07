@@ -1,0 +1,10 @@
+{
+ "n_random": 20000,
+ "seed": 3001,
+ "ti": 2.0,
+ "tv": 1.0,
+ "ms_canonical": 4.662670454545456,
+ "min_random": 4.502499999999993,
+ "n_better": 3,
+ "fraction_better": 0.00015
+}

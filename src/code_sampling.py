@@ -84,6 +84,47 @@ def ms_error(code):
     return tot / n
 
 MS_CANONICAL = ms_error(CANONICAL)
+PURINES = {"A", "G"}
+
+def is_transition(a, b):
+    """Single-base change a -> b: transition iff both purines or both pyrimidines."""
+    return (a in PURINES) == (b in PURINES)
+
+def ms_error_weighted(code, ti=2.0, tv=1.0):
+    """Transition/transversion-weighted MS (ti:tv weights, default 2:1).
+    Our variant of the Freeland-Hurst setup; F and H's exact weights need
+    primary-literature check."""
+    pr = POLAR_REQUIREMENT
+    tot, wsum = 0.0, 0.0
+    for c in SENSE_CODONS:
+        p0 = pr[code[c]]
+        for m in NEIGHBORS[c]:
+            a = code[m]
+            if a == "*":
+                continue
+            pos = next(p for p in range(3) if c[p] != m[p])
+            d = pr[a] - p0
+            w = ti if is_transition(c[pos], m[pos]) else tv
+            tot += w * d * d
+            wsum += w
+    return tot / wsum
+
+MS_CANONICAL_W = ms_error_weighted(CANONICAL)
+
+def sample_weighted(n, seed, ti=2.0, tv=1.0):
+    rng = random.Random(seed)
+    better = 0
+    min_r = float("inf")
+    for _ in range(n):
+        m = ms_error_weighted(random_block_code(rng), ti, tv)
+        if m < min_r:
+            min_r = m
+        if m < MS_CANONICAL_W:
+            better += 1
+    return {"n_random": n, "seed": seed, "ti": ti, "tv": tv,
+            "ms_canonical": MS_CANONICAL_W, "min_random": min_r,
+            "n_better": better, "fraction_better": better / n}
+
 
 def random_block_code(rng):
     """Random code preserving block structure and stop positions."""
