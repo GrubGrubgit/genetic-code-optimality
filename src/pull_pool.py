@@ -13,11 +13,12 @@ except Exception as e:
     print("pool file not available yet: " + str(e))
     raise SystemExit(0)
 data = json.loads(body)
-assert data.get("v") in (3, 4) and "code" in data and "fold" in data and "isomer" in data, "bad pool file shape"
-rec = {"v": 3, "fetched_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "pools": data}
+assert data.get("v") in (3, 4, 5) and "code" in data and "fold" in data and "isomer" in data, "bad pool file shape"
+rec = {"v": 4, "fetched_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "pools": data}
 with open(OUT, "w") as f:
     json.dump(rec, f, indent=1)
 cub = data.get("cuboid", {})
+alc = data.get("alcohol", {})
 print("code: %d samples; fold: %d/%d done; isomer: %d done; cuboid: %s done" % (
     data["code"]["sampled"], data["fold"]["done"], data["fold"]["total"], data["isomer"]["done"],
-    cub.get("done", "n/a")))
+    cub.get("done", "n/a"), alc.get("done", "n/a")))
