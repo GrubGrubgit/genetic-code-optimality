@@ -22,4 +22,4 @@ quq = data.get("cuboidQ", {})
 alc = data.get("alcohol", {})
 print("code: %d samples; fold: %d/%d done; isomer: %d done; cuboid: %s done; cuboidQ: %s done; alcohol: %s done" % (
     data["code"]["sampled"], data["fold"]["done"], data["fold"]["total"], data["isomer"]["done"],
-    cub.get("done", "n/a"), alc.get("done", "n/a"), quq.get("done", "n/a")))
+    cub.get("done", "n/a"), quq.get("done", "n/a"), alc.get("done", "n/a")))
