@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 URL = "https://editable.uploads.dev/file/search-lab/_pools"
 OUT = "results/pool.json"
 try:
-    with urllib.request.urlopen(URL, timeout=30) as r:
+    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (pull_pool; search-lab)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
         body = r.read().decode("utf-8")
 except Exception as e:
     print("pool file not available yet: " + str(e))
